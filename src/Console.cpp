@@ -90,12 +90,14 @@ bool Console::handleMainCommand(const std::vector<std::string>& args) {
 
     if (command == "screen") {
         screenCommand(args);
+    } else if (command == "screen-ls") {
+        std::cout << utilizationReport();
     } else if (command == "scheduler-start" || command == "scheduler-test") {
         if (scheduler_->generating()) {
             std::cout << "Scheduler is already generating processes.\n";
         } else {
             scheduler_->startGenerating();
-            std::cout << "Started generating a process every " << config_.batchProcessFreq << " CPU tick(s).\n";
+            std::cout << "Started generating a process every " << config_.batchProcessFreq << " second(s).\n";
         }
     } else if (command == "scheduler-stop") {
         if (!scheduler_->generating()) {

@@ -71,15 +71,26 @@ SystemSnapshot Scheduler::snapshot() const {
 void Scheduler::clockLoop() {
     using Clock = std::chrono::steady_clock;
     const auto tickLength = std::chrono::milliseconds(config_.tickMs);
+    const auto batchInterval = std::chrono::seconds(config_.batchProcessFreq);
     auto nextTick = Clock::now();
+    auto lastBatch = Clock::now();
+    bool wasGenerating = false;
 
     while (!stopping_) {
         {
             std::lock_guard<std::mutex> lock(mutex_);
             ++tick_;
-            if (generating_ && ++ticksSinceBatch_ >= config_.batchProcessFreq) {
-                ticksSinceBatch_ = 0;
-                createProcessLocked(nextGeneratedName());
+            const auto now = Clock::now();
+            if (generating_) {
+                if (!wasGenerating) {
+                    lastBatch = now;
+                    wasGenerating = true;
+                } else if (now - lastBatch >= batchInterval) {
+                    lastBatch = now;
+                    createProcessLocked(nextGeneratedName());
+                }
+            } else {
+                wasGenerating = false;
             }
             wakeSleepersLocked();
             dispatchLocked();
