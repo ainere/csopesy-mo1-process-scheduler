@@ -1,7 +1,18 @@
 # CSOPESY MO1 – Process Scheduler and CLI
 
+**Group Number 1**
+- Choa, Bryan Erving
+- Descalzo, Alberto Miguel
+- La Madrid, Elkan Ainer
+- Marcaida, Duncan Joseph
+
 A command-line OS emulator with a real-time multi-core CPU scheduler (FCFS or Round Robin),
 a `screen`-style process multiplexer, and CPU utilization reports.
+
+## Entry Point
+
+- **Main Function / Entry File:** [`src/main.cpp`](src/main.cpp) contains the `main` function.
+- **Entry Class:** The `Console` class in [`src/Console.h`](src/Console.h) and [`src/Console.cpp`](src/Console.cpp) serves as the primary controller class instantiated and run by `main()`.
 
 ## Build
 
@@ -66,10 +77,12 @@ Space-separated `key value` pairs:
 ## Source layout
 
 ```
+src/main.cpp       entry point (contains the main function)
+src/Console.*      entry class (Console), main menu, screen sessions, reports
 src/Config.*       config.txt parsing and validation
 src/Instruction.*  instruction set and random program generator
 src/Process.*      process state, interpreter, logs
 src/Scheduler.*    clock thread, core threads, ready/sleep queues
-src/Console.*      main menu, screen sessions, reports
+src/Utils.*        string formatting and helper utilities
 tests/             generator/interpreter checks (program_tests target)
 ```
